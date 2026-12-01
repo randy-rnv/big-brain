@@ -24,7 +24,10 @@ const Renderer = (() => {
       resolution: Math.min(window.devicePixelRatio || 1, 2),
       autoStart: false,
       preference: "webgl",
+      // Les commandes sont gérées par input.js : on coupe la gestion d'événements de Pixi
+      eventFeatures: { move: false, globalMove: false, click: false, wheel: false },
     });
+    app.renderer.events.setTargetElement(null);
 
     const scene = new PIXI.Container();
     scene.filterArea = new PIXI.Rectangle(0, 0, stage.width, stage.height);
