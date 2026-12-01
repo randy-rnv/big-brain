@@ -49,8 +49,19 @@ body {
 
 #app {
   position: relative; z-index: 1;
-  height: 100%; display: flex; align-items: center; justify-content: center;
+  height: 100%; height: 100dvh;
+  display: flex; flex-direction: column;
   padding: 16px;
+  overflow-y: auto;
+}
+/* margin auto centre l'écran sans le couper en haut si la fenêtre est trop petite */
+#app > .screen.active { margin: auto; }
+
+/* Mobile : pas de zoom au double-tap, pas de surbrillance au toucher */
+body { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+@media (pointer: coarse) {
+  #app { padding: 52px 12px 12px; }
 }
 
 /* Boutons */

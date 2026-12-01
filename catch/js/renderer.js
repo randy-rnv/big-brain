@@ -70,7 +70,10 @@ const Renderer = (() => {
   function buildHint() {
     const container = new PIXI.Container();
     const style = { fontFamily: FONT, fontSize: 9, fill: 0xf4ecff, align: "center" };
-    ["<  > pour déplacer le panier", "ESPACE pour tirer sur un mot"].forEach((text, i) => {
+    const lines = Input.isTouch()
+      ? ["◀ ▶ pour déplacer le panier", "FEU pour tirer sur un mot"]
+      : ["<  > pour déplacer le panier", "ESPACE pour tirer sur un mot"];
+    lines.forEach((text, i) => {
       const t = new PIXI.Text({ text, style });
       t.anchor.set(0.5);
       t.position.set(stage.width / 2, stage.height / 2 - 12 + i * 24);
