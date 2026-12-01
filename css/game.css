@@ -1,0 +1,46 @@
+/* HUD */
+.hud {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 10px; margin-bottom: 8px;
+}
+.lives span { margin-left: 3px; font-size: 13px; }
+.combo { color: var(--neon-yellow); text-shadow: 0 0 8px var(--neon-yellow); min-width: 60px; font-size: 8px; }
+
+.banner {
+  height: 20px; font-size: 9px; letter-spacing: 1px;
+  color: var(--neon-yellow); text-shadow: 0 0 10px var(--neon-yellow);
+}
+.banner.show { animation: blink .4s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+
+.instruction { font-size: clamp(9px, 2.6vw, 11px); line-height: 2; margin: 4px 0 8px; min-height: 30px; }
+.instruction b { color: #fff; font-size: 1.3em; letter-spacing: 1px; text-shadow: 0 0 10px #fff; }
+
+.timer {
+  height: 7px; background: var(--panel); border-radius: 4px; overflow: hidden;
+  margin-bottom: 10px; border: 1px solid rgba(255,255,255,.2);
+}
+.timer div { height: 100%; width: 100%; background: var(--neon-green); box-shadow: 0 0 10px var(--neon-green); }
+
+/* Grille */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+
+.cell {
+  aspect-ratio: 1 / 1;
+  background: var(--panel);
+  border: 2px solid rgba(255,43,214,.35);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: clamp(7px, 2.4vw, 11px); letter-spacing: 0;
+  cursor: pointer; position: relative;
+  transition: transform .08s, border-color .15s;
+}
+.cell.empty { cursor: default; opacity: .45; }
+.cell.word { border-color: rgba(0,240,255,.6); box-shadow: 0 0 8px rgba(0,240,255,.25); }
+.cell.word:hover { transform: scale(1.05); }
+.cell.appear { animation: appear .18s ease-out; }
+@keyframes appear { from { transform: scale(.4); opacity: 0; } }
+.cell.good { animation: pop .25s ease-out; border-color: var(--neon-green); box-shadow: 0 0 20px var(--neon-green); }
+@keyframes pop { 50% { transform: scale(1.25); } }
+.cell.bad { border-color: var(--danger); box-shadow: 0 0 20px var(--danger); }
+.cell.reveal { border-color: var(--neon-green); box-shadow: 0 0 16px var(--neon-green); }

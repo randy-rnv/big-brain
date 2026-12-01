@@ -1,0 +1,10 @@
+# Non publiés
+catch-python/
+lenstra.md
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/

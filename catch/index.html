@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Brain Catch</title>
+<link rel="stylesheet" href="../css/font.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/screens.css">
+<link rel="stylesheet" href="../css/game.css">
+<link rel="stylesheet" href="../css/effects.css">
+<link rel="stylesheet" href="css/catch.css">
+</head>
+<body>
+<div class="sun"></div>
+<div class="floor"></div>
+<div id="flash"></div>
+<button id="mute" title="Couper / activer le son">🔊</button>
+
+<div id="app">
+  <!-- Accueil -->
+  <section id="home" class="screen active">
+    <h1>BIG BRAIN<br><span class="subtitle">CATCH</span></h1>
+    <p class="tagline">Déplace le panier avec <kbd>←</kbd> <kbd>→</kbd><br>et attrape le <b>mot</b> demandé !<br>Tire sur les intrus avec <kbd>ESPACE</kbd> : +1</p>
+    <p class="example">
+      « Attrape <b>JAUNE</b> » →
+      <span style="color:#ff2a2a">JAUNE</span> ✔ &nbsp;
+      <span style="color:#ffe600">ROUGE</span> ✘<br>
+      Attraper un intrus, rater le bon mot<br>ou tirer dessus = une vie en moins
+    </p>
+    <button class="big" id="startBtn">JOUER</button>
+    <p class="best" id="homeBest"></p>
+    <a class="switch" href="../index.html">← Big Brain classique</a>
+  </section>
+
+  <!-- Jeu -->
+  <section id="game" class="screen">
+    <button class="quit" id="quitBtn" title="Quitter la partie (Échap)">✕ MENU</button>
+    <div class="hud">
+      <div>SCORE <b id="score">0</b></div>
+      <div class="combo" id="combo"></div>
+      <div class="lives" id="lives"></div>
+    </div>
+    <div class="instruction" id="instruction"></div>
+    <canvas id="stage"></canvas>
+  </section>
+
+  <!-- Fin -->
+  <section id="end" class="screen">
+    <h1>GAME OVER</h1>
+    <p class="result" id="endText">Ton score</p>
+    <div class="score-big" id="endScore">0</div>
+    <div class="record" id="endRecord"></div>
+    <button class="big" id="replayBtn">REJOUER</button>
+    <br><button class="switch" id="menuBtn">Menu principal</button>
+  </section>
+</div>
+
+<!-- Bibliothèques (copiées localement : le jeu marche sans internet) -->
+<script src="../vendor/pixi/pixi.min.js"></script>
+<script src="../vendor/pixi/pixi-filters.js"></script>
+<!-- Modules partagés avec Big Brain -->
+<script src="js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/sound.js"></script>
+<script src="../js/music.js"></script>
+<script src="../js/effects.js"></script>
+<!-- Modules propres à Big Brain Catch -->
+<script src="js/input.js"></script>
+<script src="js/world.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

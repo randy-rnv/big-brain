@@ -1,0 +1,45 @@
+.screen { display: none; width: 100%; max-width: 400px; text-align: center; }
+.screen.active { display: block; }
+
+h1 {
+  font-size: clamp(24px, 7vw, 38px);
+  line-height: 1.3;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 8px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 40px var(--neon-cyan);
+  animation: flicker 4s infinite;
+}
+@keyframes flicker {
+  0%, 92%, 100% { opacity: 1; }
+  93% { opacity: .4; } 95% { opacity: 1; } 96% { opacity: .6; }
+}
+
+/* Accueil */
+.tagline { margin: 18px 0 6px; font-size: 10px; line-height: 2.2; }
+.example { margin: 12px 0 22px; font-size: 8px; opacity: .85; line-height: 2.4; }
+.best { margin-top: 16px; font-size: 9px; opacity: .8; }
+
+.switch {
+  display: inline-block; margin-top: 16px; font-size: 8px; line-height: 1.8;
+  color: var(--neon-pink); text-decoration: none;
+  background: none; border: none; font-family: inherit; cursor: pointer;
+}
+.switch:hover { text-shadow: 0 0 8px var(--neon-pink); }
+
+.quit {
+  display: block; margin: 0 auto 8px 0;
+  font-family: inherit; font-size: 8px; letter-spacing: 1px;
+  color: var(--neon-pink); background: transparent;
+  border: 1px solid var(--neon-pink); border-radius: 4px; padding: 6px 10px; cursor: pointer;
+  box-shadow: 0 0 6px rgba(255,43,214,.4);
+}
+.quit:hover { background: rgba(255,43,214,.15); }
+
+/* Fin */
+.result { font-size: 11px; line-height: 1.8; margin: 18px 0 10px; }
+.score-big {
+  font-size: 36px; line-height: 1.4; color: var(--neon-yellow); text-shadow: 0 0 16px var(--neon-yellow); margin-bottom: 8px;
+}
+.record {
+  color: var(--neon-green); text-shadow: 0 0 10px var(--neon-green); font-size: 9px; height: 26px; margin-bottom: 20px;
+}

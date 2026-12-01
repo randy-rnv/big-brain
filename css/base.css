@@ -1,0 +1,72 @@
+:root {
+  --bg: #0b0620;
+  --panel: #160c35;
+  --neon-pink: #ff2bd6;
+  --neon-cyan: #00f0ff;
+  --neon-yellow: #ffe600;
+  --neon-green: #39ff14;
+  --danger: #ff2a2a;
+  --text: #f4ecff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* Press Start 2P n'a pas de gras : on évite le faux gras baveux */
+h1, b, strong, button, .cell { font-weight: normal; }
+html, body { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Press Start 2P", "Courier New", monospace;
+  -webkit-font-smoothing: none;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Décor synthwave */
+.floor {
+  position: fixed; left: -50%; right: -50%; bottom: 0; height: 45vh;
+  background-image:
+    linear-gradient(rgba(255,43,214,.35) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255,43,214,.35) 2px, transparent 2px);
+  background-size: 60px 60px;
+  transform: perspective(300px) rotateX(60deg);
+  transform-origin: bottom;
+  animation: scroll 3s linear infinite;
+  z-index: 0;
+  mask-image: linear-gradient(transparent, #000 60%);
+  -webkit-mask-image: linear-gradient(transparent, #000 60%);
+}
+@keyframes scroll { to { background-position: 0 60px; } }
+
+.sun {
+  position: fixed; left: 50%; bottom: 38vh; width: 260px; height: 130px;
+  transform: translateX(-50%);
+  border-radius: 130px 130px 0 0;
+  background: linear-gradient(var(--neon-yellow), var(--neon-pink));
+  opacity: .18; z-index: 0;
+}
+
+#app {
+  position: relative; z-index: 1;
+  height: 100%; display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+
+/* Boutons */
+button.big {
+  font-family: inherit; font-size: 14px; letter-spacing: 1px;
+  color: var(--bg); background: var(--neon-cyan);
+  border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer;
+  box-shadow: 0 0 12px var(--neon-cyan), 0 0 30px rgba(0,240,255,.5);
+  transition: transform .08s;
+}
+button.big:hover { transform: scale(1.05); }
+button.big:active { transform: scale(.96); }
+
+#mute {
+  position: fixed; top: 12px; right: 12px; z-index: 5;
+  font-size: 17px; background: var(--panel); color: var(--text);
+  border: 2px solid var(--neon-cyan); border-radius: 6px; padding: 4px 10px; cursor: pointer;
+  box-shadow: 0 0 8px rgba(0,240,255,.6);
+}
