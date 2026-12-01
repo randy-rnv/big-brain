@@ -71,7 +71,7 @@ const Renderer = (() => {
     const container = new PIXI.Container();
     const style = { fontFamily: FONT, fontSize: 9, fill: 0xf4ecff, align: "center" };
     const lines = Input.isTouch()
-      ? ["◀ ▶ pour déplacer le panier", "FEU pour tirer sur un mot"]
+      ? ["Glisse le doigt : panier", "Tape l'écran : tir"]
       : ["<  > pour déplacer le panier", "ESPACE pour tirer sur un mot"];
     lines.forEach((text, i) => {
       const t = new PIXI.Text({ text, style });
@@ -214,5 +214,11 @@ const Renderer = (() => {
     };
   }
 
-  return { init, measure, draw, toScreen, glitch, shockwave, pulse };
+  // Convertit une distance à l'écran (pixels CSS) en distance sur le terrain.
+  function toStageDistance(dx) {
+    const width = canvas.getBoundingClientRect().width;
+    return width ? (dx * stage.width) / width : 0;
+  }
+
+  return { init, measure, draw, toScreen, toStageDistance, glitch, shockwave, pulse };
 })();

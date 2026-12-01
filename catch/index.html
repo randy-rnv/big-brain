@@ -23,7 +23,7 @@
   <section id="home" class="screen active">
     <h1>BIG BRAIN<br><span class="subtitle">CATCH</span></h1>
     <p class="tagline desktop-only">Déplace le panier avec <kbd>←</kbd> <kbd>→</kbd><br>et attrape le <b>mot</b> demandé !<br>Tire sur les intrus avec <kbd>ESPACE</kbd> : +1</p>
-    <p class="tagline touch-only">Déplace le panier avec <kbd>◀</kbd> <kbd>▶</kbd><br>et attrape le <b>mot</b> demandé !<br>Tire sur les intrus avec <kbd>FEU</kbd> : +1</p>
+    <p class="tagline touch-only"><kbd>Glisse</kbd> pour bouger le panier<br>et attrape le <b>mot</b> demandé !<br><kbd>Tape</kbd> pour tirer sur un intrus : +1</p>
     <p class="example">
       « Attrape <b>JAUNE</b> » →
       <span style="color:#ff2a2a">JAUNE</span> ✔ &nbsp;
@@ -45,12 +45,6 @@
     </div>
     <div class="instruction" id="instruction"></div>
     <canvas id="stage"></canvas>
-    <!-- Commandes tactiles, affichées seulement sur écran tactile -->
-    <div class="touch-controls touch-only">
-      <button class="pad" data-key="ArrowLeft" aria-label="Gauche">◀</button>
-      <button class="pad fire" data-action="fire" aria-label="Tirer">FEU</button>
-      <button class="pad" data-key="ArrowRight" aria-label="Droite">▶</button>
-    </div>
   </section>
 
   <!-- Fin -->

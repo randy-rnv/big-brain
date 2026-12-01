@@ -77,10 +77,11 @@ const World = (() => {
     world.items.push({ word, ink, x: pickX(world, width), y: -W.height, width });
   }
 
-  function moveBasket(world, direction, dt) {
+  // direction : -1, 0 ou 1 (clavier) ; offset : déplacement direct en pixels du terrain (tactile)
+  function moveBasket(world, direction, dt, offset = 0) {
     const half = B.width / 2;
     const b = world.basket;
-    b.x = Math.max(half, Math.min(stage.width - half, b.x + direction * B.speed * dt));
+    b.x = Math.max(half, Math.min(stage.width - half, b.x + direction * B.speed * dt + offset));
   }
 
   function isCaught(world, item) {

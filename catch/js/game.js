@@ -48,7 +48,8 @@ const Game = (() => {
     state.lastTime = now;
     state.elapsed += dt * 1000;
 
-    World.moveBasket(state.world, Input.direction(), dt);
+    const touchOffset = Renderer.toStageDistance(Input.consumeDrag()) * CONFIG.touch.dragGain;
+    World.moveBasket(state.world, Input.direction(), dt, touchOffset);
     if (Input.consumeShot() && now - state.lastShot >= CONFIG.shot.cooldown) {
       state.lastShot = now;
       World.shoot(state.world);

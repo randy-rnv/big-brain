@@ -11,6 +11,7 @@ const CONFIG = {
   stage: { width: 400, height: 480 },
   basket: { width: 96, height: 22, speed: 440, bottomMargin: 14 },
   word: { size: 13, height: 14 },
+  touch: { dragGain: 1.3 },
   shot: { speed: 720, cooldown: 280, length: 14, points: 1 },
   maxLives: 3,
   comboThreshold: 5,
